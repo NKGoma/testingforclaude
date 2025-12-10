@@ -528,7 +528,9 @@ function spinWheel() {
 function calculateWinningSegment() {
     const numSegments = state.recommendedMovies.length;
     const anglePerSegment = (2 * Math.PI) / numSegments;
-    const normalizedRotation = (2 * Math.PI - state.currentRotation + (Math.PI / 2)) % (2 * Math.PI);
+    // The pointer is at the top (pointing down). Calculate which segment is at that position.
+    // We subtract Math.PI to fix the opposite side issue (was off by 180 degrees)
+    const normalizedRotation = (3 * Math.PI / 2 - state.currentRotation) % (2 * Math.PI);
     const segmentIndex = Math.floor(normalizedRotation / anglePerSegment);
     return segmentIndex % numSegments;
 }
