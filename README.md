@@ -4,45 +4,24 @@ A fun, interactive website that helps you choose the perfect movie to watch! Fea
 
 ## ✨ Features
 
+- **🎯 NO API KEY NEEDED**: Works instantly with 110+ built-in popular movies!
+- **📴 Fully Offline**: All movie data is built-in - no internet required
 - **Mood-Based Selection**: Choose from various genres or select "I Don't Know" for random recommendations
 - **Smart Movie Search**: Enter a movie name or description to find similar movies
 - **10 Movie Recommendations**: Get 10 personalized movie suggestions based on your preferences
-- **Netflix Availability**: See which movies are available on Netflix (demo mode)
+- **Netflix Availability**: See which movies are available on Netflix
 - **Spin the Wheel**: Interactive spinning wheel animation to make the final decision
 - **Beautiful UI**: Modern, responsive design that works on all devices
 
 ## 🚀 Setup Instructions
 
-### 1. Get a TMDB API Key
+### Ready to Use - No Setup Required!
 
-The website uses The Movie Database (TMDB) API to fetch movie information.
+**Just open `index.html` in your web browser and start using it immediately!**
 
-1. Go to [https://www.themoviedb.org/](https://www.themoviedb.org/)
-2. Create a free account
-3. Navigate to Settings → API
-4. Request an API key (choose "Developer" option)
-5. Copy your API key
+That's it! No API keys, no configuration, no installation. The website includes 110 popular movies across all genres built right into the code.
 
-### 2. Configure the Website
-
-1. Open `script.js` in a text editor
-2. Find this line near the top:
-   ```javascript
-   const TMDB_API_KEY = 'YOUR_TMDB_API_KEY_HERE';
-   ```
-3. Replace `'YOUR_TMDB_API_KEY_HERE'` with your actual API key:
-   ```javascript
-   const TMDB_API_KEY = 'your_actual_api_key_here';
-   ```
-4. Save the file
-
-### 3. Run the Website
-
-Simply open `index.html` in your web browser. No server required!
-
-**OR**
-
-Use a local development server for the best experience:
+### Optional: Run with a Local Server
 
 ```bash
 # Using Python 3
@@ -90,22 +69,29 @@ The search feature is smart and flexible:
 - Auto-suggestions appear as you type
 - Click any suggestion to select it
 
+### Built-in Movie Database
+The app includes 110 popular movies across all genres:
+- 10 Action movies (The Dark Knight, John Wick, The Matrix, etc.)
+- 10 Comedy movies (The Grand Budapest Hotel, Superbad, The Hangover, etc.)
+- 10 Drama movies (The Shawshank Redemption, Forrest Gump, The Godfather, etc.)
+- 10 Horror movies (The Shining, Get Out, The Conjuring, etc.)
+- 10 Romance movies (The Notebook, La La Land, Eternal Sunshine, etc.)
+- 10 Sci-Fi movies (Inception, Interstellar, Blade Runner 2049, etc.)
+- 10 Thriller movies (Se7en, Gone Girl, The Silence of the Lambs, etc.)
+- 10 Animation movies (Spirited Away, Inside Out, Toy Story, etc.)
+- 10 Documentary movies (Planet Earth, 13th, Free Solo, etc.)
+- 10 Fantasy movies (Lord of the Rings, Harry Potter, Pan's Labyrinth, etc.)
+- 10 Mystery movies (Knives Out, The Usual Suspects, Chinatown, etc.)
+
 ### Similar Movies Algorithm
-The app uses TMDB's recommendation engine to find movies similar to your selection based on:
+The app finds similar movies based on:
 - Genre matching
-- Theme and style
-- Audience ratings
-- Popularity
+- Shared keywords and themes
+- Movie ratings
+All computed locally without any API calls!
 
 ### Netflix Availability
-**Important Note**: Currently in demo mode with random availability indicators.
-
-To integrate real Netflix availability:
-1. Sign up for a streaming availability API:
-   - [RapidAPI - uNoGS](https://rapidapi.com/unogs/api/unogs)
-   - [Streaming Availability API](https://www.movieofthenight.com/about/api)
-   - [JustWatch API](https://www.justwatch.com/)
-2. Update the `checkNetflixAvailability()` function in `script.js`
+Netflix availability is included in the movie data. The indicators show which movies are typically available on Netflix (data may vary by region).
 
 ### Spinning Wheel
 - Smooth animation with easing effect
@@ -115,19 +101,25 @@ To integrate real Netflix availability:
 
 ## 🛠️ Customization
 
-### Change Genre List
-Edit the mood buttons in `index.html`:
-```html
-<button class="mood-btn" data-genre="GENRE_ID">Genre Name</button>
+### Add More Movies
+Edit the `MOVIES_DATABASE` array in `script.js`:
+```javascript
+{
+  id: 111,
+  title: "Your Movie",
+  year: 2024,
+  genre: 28, // Genre ID
+  rating: 8.5,
+  overview: "Description...",
+  keywords: ["action", "adventure"],
+  onNetflix: true
+}
 ```
 
-Find genre IDs in the [TMDB API documentation](https://developers.themoviedb.org/3/genres/get-movie-list).
+Genre IDs: Action=28, Comedy=35, Drama=18, Horror=27, Romance=10749, Sci-Fi=878, Thriller=53, Animation=16, Documentary=99, Fantasy=14, Mystery=9648
 
 ### Adjust Number of Recommendations
-In `script.js`, change the slice value:
-```javascript
-state.recommendedMovies = data.results.slice(0, 10); // Change 10 to any number
-```
+In `script.js`, find the `.slice(0, 10)` calls and change 10 to any number you want.
 
 ### Customize Wheel Colors
 In `script.js`, modify the colors array:
@@ -159,21 +151,21 @@ Fully responsive design optimized for:
 
 ## ⚠️ Troubleshooting
 
-### "Please add your TMDB API key" warning
-- Check the browser console
-- Ensure you've replaced the placeholder API key in `script.js`
-- Verify your API key is active on TMDB
-
-### No movies loading
-- Check your internet connection
-- Verify your TMDB API key is valid
-- Open browser console (F12) to see error messages
-- Ensure you haven't exceeded TMDB API rate limits
+### Buttons not clickable
+- Make sure JavaScript is enabled in your browser
+- Open browser console (F12) and check for errors
+- Try refreshing the page
 
 ### Search not working
 - Make sure you're typing at least 2 characters
-- Check browser console for API errors
-- Try clicking "Skip This Step" to use genre-based recommendations
+- Search looks for matches in movie titles, keywords, and descriptions
+- Try different keywords if no results appear
+- You can always click "Skip This Step" to use genre-based recommendations
+
+### Wheel not spinning
+- Check browser console (F12) for JavaScript errors
+- Make sure your browser supports HTML5 Canvas
+- Try a different modern browser (Chrome, Firefox, Edge)
 
 ## 🎨 Technologies Used
 
@@ -181,22 +173,24 @@ Fully responsive design optimized for:
 - **CSS3**: Styling and animations
 - **Vanilla JavaScript**: Logic and interactivity
 - **Canvas API**: Spinning wheel rendering
-- **TMDB API**: Movie data
-- **Fetch API**: HTTP requests
+- **Built-in Movie Database**: 110+ curated movies with metadata
+- **No External Dependencies**: Works completely offline!
 
 ## 📄 License
 
-Free to use for personal projects. If you use TMDB data, please follow their [attribution requirements](https://www.themoviedb.org/about/logos-attribution).
+Free to use for personal and educational projects!
 
 ## 🤝 Contributing
 
 Feel free to fork and improve! Some ideas:
-- Add more streaming services (Hulu, Amazon Prime, etc.)
-- Implement user accounts to save favorite movies
-- Add movie trailers
+- Add more movies to the database
+- Add more streaming services (Hulu, Amazon Prime, Disney+, etc.)
+- Implement local storage to save favorite movies
+- Add movie trailers via YouTube embeds
 - Include TV show recommendations
-- Add filters (year, rating, etc.)
+- Add filters (year, rating, director, etc.)
 - Multiple language support
+- Movie posters (could use placeholder image service or local images)
 
 ## 🎬 Enjoy Your Movie Night!
 
