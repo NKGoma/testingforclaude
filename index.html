@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Roulette - Find Your Perfect Movie</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movie Roulette</h1>
+            <p>Let's find your perfect movie tonight!</p>
+        </header>
+
+        <!-- Step 1: Mood Selection -->
+        <div id="step1" class="step active">
+            <h2>What are you in the mood for?</h2>
+            <div class="mood-grid">
+                <button class="mood-btn" data-genre="28">Action</button>
+                <button class="mood-btn" data-genre="35">Comedy</button>
+                <button class="mood-btn" data-genre="18">Drama</button>
+                <button class="mood-btn" data-genre="27">Horror</button>
+                <button class="mood-btn" data-genre="10749">Romance</button>
+                <button class="mood-btn" data-genre="878">Sci-Fi</button>
+                <button class="mood-btn" data-genre="53">Thriller</button>
+                <button class="mood-btn" data-genre="16">Animation</button>
+                <button class="mood-btn" data-genre="99">Documentary</button>
+                <button class="mood-btn" data-genre="14">Fantasy</button>
+                <button class="mood-btn" data-genre="9648">Mystery</button>
+                <button class="mood-btn" data-genre="0" id="idk-btn">I Don't Know 🤷</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Movie Reference -->
+        <div id="step2" class="step">
+            <h2>Do you have a movie in mind?</h2>
+            <p class="subtitle">Tell us a movie name or describe what you're looking for</p>
+            <div class="search-container">
+                <input type="text" id="movieInput" placeholder="e.g., 'Inception' or 'mind-bending thriller'" autocomplete="off">
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+            <div class="button-group">
+                <button class="secondary-btn" id="skipBtn">Skip This Step</button>
+                <button class="primary-btn" id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Loading -->
+        <div id="step3" class="step">
+            <div class="loading">
+                <div class="spinner"></div>
+                <h2>Finding amazing movies for you...</h2>
+                <p>Checking what's available on Netflix</p>
+            </div>
+        </div>
+
+        <!-- Step 4: Wheel -->
+        <div id="step4" class="step">
+            <h2>Ready to spin? 🎰</h2>
+            <p class="subtitle">We found <span id="movieCount">10</span> great movies for you!</p>
+
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <button id="spinBtn" class="spin-btn">SPIN THE WHEEL!</button>
+            </div>
+
+            <div id="selectedMovie" class="movie-result hidden">
+                <h3>🎉 Your Movie Tonight:</h3>
+                <div class="movie-card-large">
+                    <img id="resultPoster" src="" alt="Movie Poster">
+                    <div class="movie-info-large">
+                        <h2 id="resultTitle"></h2>
+                        <p class="year" id="resultYear"></p>
+                        <p class="rating">⭐ <span id="resultRating"></span>/10</p>
+                        <p class="overview" id="resultOverview"></p>
+                        <div id="netflixBadge" class="netflix-badge hidden">
+                            Available on Netflix
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="secondary-btn" id="spinAgainBtn">Spin Again</button>
+                    <button class="primary-btn" id="startOverBtn">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
