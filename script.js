@@ -529,8 +529,9 @@ function calculateWinningSegment() {
     const numSegments = state.recommendedMovies.length;
     const anglePerSegment = (2 * Math.PI) / numSegments;
 
-    // The pointer is at the top (270 degrees or 3π/2 radians)
-    const pointerAngle = 3 * Math.PI / 2;
+    // The pointer is at the top, but we need to check the bottom position
+    // because the visual segments are drawn from a different reference point
+    const pointerAngle = Math.PI / 2; // 90 degrees (6 o'clock position)
 
     // Calculate which segment is at the pointer position
     let angle = (pointerAngle - state.currentRotation) % (2 * Math.PI);
